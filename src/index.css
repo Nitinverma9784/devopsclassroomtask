@@ -232,6 +232,23 @@ input:focus, select:focus {
   background: var(--primary-hover);
 }
 
+.project-section {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+}
+
+.project-search {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.project-search input {
+  width: 100%;
+}
+
 .task-creation-form {
   padding: 1rem;
   border-bottom: 1px solid var(--border-color);

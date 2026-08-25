@@ -3,13 +3,14 @@ import React, { useState } from 'react';
 function TaskList({ tasks, onCreateTask, projects, users }) {
     const [newTaskTitle, setNewTaskTitle] = useState('');
     const [newTaskProjectId, setNewTaskProjectId] = useState('');
+    const [newTaskPriority, setNewTaskPriority] = useState('Medium');
 
     const handleSubmit = (e) => {
         e.preventDefault();
         onCreateTask({
             title: newTaskTitle,
             projectId: newTaskProjectId,
-            priority: "Medium", // Default
+            priority: newTaskPriority,
             status: "Active"
         });
         
@@ -35,6 +36,15 @@ function TaskList({ tasks, onCreateTask, projects, users }) {
                         {projects.map(p => (
                             <option key={p.id} value={p.id}>{p.name}</option>
                         ))}
+                    </select>
+                    <select
+                        value={newTaskPriority}
+                        onChange={(e) => setNewTaskPriority(e.target.value)}
+                        aria-label="Task priority"
+                    >
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
                     </select>
                     <button type="submit" className="btn-primary">Create Task</button>
                 </form>

@@ -1,7 +1,7 @@
 import React from 'react';
 
 function ProjectList({ projects }) {
-    if (projects.length === 0) {
+    if (!projects || projects.length === 0) {
         return <p className="empty-message">No projects found.</p>;
     }
 
